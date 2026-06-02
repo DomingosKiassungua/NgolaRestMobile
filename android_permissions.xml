@@ -1,0 +1,41 @@
+<!-- Adicionar ao AndroidManifest.xml dentro de <manifest> -->
+<!-- Ficheiro: android/app/src/main/AndroidManifest.xml -->
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  PERMISSÕES NECESSÁRIAS — Ngolarest Flutter                  ║
+  ║  Adicionar antes da tag <application>                        ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+
+<!-- Internet (API Laravel) -->
+<uses-permission android:name="android.permission.INTERNET"/>
+
+<!-- Bluetooth clássico + BLE (Android 9 e anterior) -->
+<uses-permission android:name="android.permission.BLUETOOTH"
+    android:maxSdkVersion="30"/>
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+    android:maxSdkVersion="30"/>
+
+<!-- Bluetooth moderno (Android 12+) -->
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+    android:usesPermissionFlags="neverForLocation"/>
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+<uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+
+<!-- Localização (necessária para scan BLE em Android &lt; 12) -->
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  minSdkVersion recomendado: 21 (Android 5.0)                 ║
+  ║  targetSdkVersion: 34                                        ║
+  ║                                                              ║
+  ║  Em android/app/build.gradle:                                ║
+  ║    defaultConfig {                                           ║
+  ║      minSdkVersion 21                                        ║
+  ║      targetSdkVersion 34                                     ║
+  ║    }                                                         ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
